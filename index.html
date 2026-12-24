@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Market Advisory — Indian Stock Market Research &amp; Advisory</title>
+  <meta name="description" content="Apex Market Advisory delivers disciplined, research-driven equity insights, swing trading analysis, risk-managed derivatives perspectives, and portfolio review services for Indian market participants." />
+  <meta name="theme-color" content="#0F1A2B" />
+
+  <!-- Inline Shield Monogram Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3L5 7.5V15.5C5 22.3 9.7 27.6 16 29.5C22.3 27.6 27 22.3 27 15.5V7.5L16 3Z' fill='%23142136' stroke='%23D6B56D' stroke-width='2'/%3E%3Cpath d='M9.5 19.5L14 12.5L17.5 16.5L22.5 10.5' stroke='%231EB980' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Inter & Manrope -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgPrimary: '#0F1A2B',
+            bgSecondary: '#142136',
+            bgCard: '#192942',
+            bgElevated: '#1F324E',
+            emeraldMain: '#1EB980',
+            emeraldDark: '#129A68',
+            textMain: '#F8FAFC',
+            textSub: '#A3B4CA',
+            textMuted: '#7387A3',
+            borderSubtle: '#2B3F5E',
+            marketNeg: '#EF4444',
+            goldAccent: '#D6B56D',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+
+  <style>
+    :root {
+      --bg-primary: #0F1A2B;
+      --bg-secondary: #142136;
+      --bg-card: #192942;
+      --bg-elevated: #1F324E;
+      --emerald-primary: #1EB980;
+      --emerald-secondary: #129A68;
+      --text-primary: #F8FAFC;
+      --text-secondary: #A3B4CA;
+      --text-muted: #7387A3;
+      --border-subtle: #2B3F5E;
+      --negative: #EF4444;
+      --gold-accent: #D6B56D;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-primary);
+    }
+
+    body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Max width container */
+    .site-container {
+      width: 100%;
+      max-width: 1280px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+    @media (min-width: 640px) {
+      .site-container { padding-left: 28px; padding-right: 28px; }
+    }
+    @media (min-width: 1024px) {
+      .site-container { padding-left: 40px; padding-right: 40px; }
+    }
+    @media (min-width: 1280px) {
+      .site-container { padding-left: 48px; padding-right: 48px; }
+    }
+
+    /* Section spacing */
+    .section-space {
+      padding-top: 52px;
+      padding-bottom: 52px;
+    }
+    @media (min-width: 640px) {
+      .section-space { padding-top: 68px; padding-bottom: 68px; }
+    }
+    @media (min-width: 1024px) {
+      .section-space { padding-top: 88px; padding-bottom: 88px; }
+    }
+
+    /* Subtle restrained navy hero surface */
+    .hero-surface {
+      background:
+        radial-gradient(640px circle at 82% 28%, rgba(43, 63, 94, 0.34), transparent 64%),
+        linear-gradient(180deg, #111E33 0%, #0F1A2B 100%);
+    }
+
+    /* Ticker tape bar — strictly contained to prevent horizontal overflow */
+    .ticker-shell {
+      width: 100%;
+      max-width: 100%;
+      min-height: 46px;
+      max-height: 78px;
+      overflow: hidden;
+      background-color: #0B1322;
+      border-bottom: 1px solid #243652;
+    }
+    #tv-ticker-slot {
+      width: 100% !important;
+      max-width: 100% !important;
+      overflow: hidden !important;
+    }
+    #tv-ticker-slot .tradingview-widget-container__widget,
+    #tv-ticker-slot iframe {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      display: block !important;
+    }
+
+    /* Sticky Navbar */
+    .site-header {
+      background-color: rgba(15, 26, 43, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(43, 63, 94, 0.85);
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .site-header.scrolled {
+      background-color: rgba(15, 26, 43, 0.98);
+      box-shadow: 0 10px 28px rgba(4, 9, 18, 0.38);
+    }
+
+    .nav-link {
+      position: relative;
+      transition: color 0.18s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      border-radius: 999px;
+      background-color: var(--emerald-primary);
+      transform: scaleX(0);
+      transition: transform 0.18s ease;
+    }
+    .nav-link.active { color: var(--text-primary); }
+    .nav-link.active::after { transform: scaleX(1); }
+
+    /* Chart frame & iframe hardening (prevents mobile left-squish / right empty gap) */
+    .tv-chart-stage {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+    .tv-chart-stage > div,
+    .tv-chart-stage .tradingview-widget-container,
+    .tv-chart-stage .tradingview-widget-container__widget,
+    .tv-chart-stage iframe {
+      position: relative;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 100% !important;
+      height: 100% !important;
+      min-height: 100% !important;
+      display: block !important;
+      border: 0 !important;
+      box-sizing: border-box !important;
+    }
+
+    /* Hide scrollbar cleanly on horizontal instrument pill strips */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Instrument selector pills */
+    .symbol-btn {
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .symbol-btn[aria-pressed="true"] {
+      background-color: rgba(30, 185, 128, 0.14);
+      border-color: rgba(30, 185, 128, 0.72);
+      color: #F8FAFC;
+    }
+    .symbol-btn[aria-pressed="true"] .sym-dot {
+      background-color: #1EB980;
+    }
+
+    /* Hero quick-switch row */
+    .hero-sym-btn {
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .hero-sym-btn[aria-pressed="true"] {
+      background-color: rgba(30, 185, 128, 0.12);
+      border-color: rgba(30, 185, 128, 0.62);
+    }
+
+    /* Timeframe buttons (1D / 1W / 1M only) */
+    .tf-btn {
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .tf-btn[aria-pressed="true"] {
+      background-color: #1EB980;
+      border-color: #1EB980;
+      color: #061C14;
+      font-weight: 600;
+    }
+
+    /* Subtle card hover */
+    .surface-interactive {
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .surface-interactive:hover {
+      border-color: rgba(30, 185, 128, 0.45);
+      transform: translateY(-2px);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom select arrow */
+    select.custom-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A3B4CA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 16px;
+      padding-right: 40px;
+    }
+
+    /* Modal transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: translateY(12px) scale(0.985);
+      transition: transform 0.22s ease;
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Mobile nav drawer */
+    #mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.26s ease, opacity 0.2s ease;
+    }
+    #mobile-menu.open {
+      max-height: 480px;
+      opacity: 1;
+    }
+
+    :focus-visible {
+      outline: 2px solid #1EB980;
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .surface-interactive:hover { transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-bgPrimary text-textMain selection:bg-emeraldMain/30 selection:text-textMain">
+
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[120] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-emeraldMain focus:text-[#04140E] focus:font-semibold">
+    Skip to main content
+  </a>
+
+  <!-- =========================================================
+       TOP MARKET TICKER (Official TradingView Ticker Tape)
+       ========================================================= -->
+  <div class="ticker-shell relative z-40" aria-label="Indian market ticker tape">
+    <div id="tv-ticker-slot" class="tradingview-widget-container w-full min-h-[46px]"></div>
+    <div id="tv-ticker-fallback" class="hidden w-full h-[46px] items-center justify-center gap-2 px-3 text-[11.5px] text-textSub overflow-hidden whitespace-nowrap">
+      <span class="w-1.5 h-1.5 rounded-full bg-goldAccent shrink-0"></span>
+      <span class="truncate text-textMuted">BSE:SENSEX · BANKEX · RELIANCE · TCS · HDFCBANK</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STICKY NAVIGATION BAR
+       ========================================================= -->
+  <header id="site-header" class="site-header sticky top-0 z-50 w-full">
+    <div class="site-container h-[64px] sm:h-[68px] flex items-center justify-between gap-3">
+      <!-- Brand Shield Monogram + Wordmark -->
+      <a href="#home" class="flex items-center gap-2.5 min-w-0 shrink group" aria-label="Apex Market Advisory home">
+        <span class="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center shrink-0">
+          <svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M18 3L5 8.2V17.4C5 25.1 10.4 31 18 33C25.6 31 31 25.1 31 17.4V8.2L18 3Z" fill="#192942" stroke="#D6B56D" stroke-width="1.8"/>
+            <path d="M10.5 22L15.5 14L19.5 18.5L25.5 11.5" stroke="#1EB980" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="25.5" cy="11.5" r="2" fill="#D6B56D"/>
+          </svg>
+        </span>
+        <span class="flex flex-col leading-none min-w-0">
+          <span class="font-display font-bold text-[13.5px] sm:text-[15.5px] tracking-[0.03em] uppercase text-textMain truncate" data-config="brandName">Apex Market Advisory</span>
+          <span class="text-[10.5px] sm:text-[11px] text-textSub font-medium mt-0.5 truncate">Indian Equity &amp; Market Research</span>
+        </span>
+      </a>
+
+      <!-- Center Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-7 shrink-0" aria-label="Primary navigation">
+        <a href="#live-market" class="nav-link text-[13.5px] font-medium text-textSub hover:text-textMain">Live Market</a>
+        <a href="#services" class="nav-link text-[13.5px] font-medium text-textSub hover:text-textMain">Services</a>
+        <a href="#approach" class="nav-link text-[13.5px] font-medium text-textSub hover:text-textMain">Our Approach</a>
+        <a href="#reviews" class="nav-link text-[13.5px] font-medium text-textSub hover:text-textMain">Reviews</a>
+        <a href="#compliance" class="nav-link text-[13.5px] font-medium text-textSub hover:text-textMain">Compliance</a>
+      </nav>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="#consultation" class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded-[8px] bg-emeraldMain hover:bg-emeraldDark text-[#051B12] font-semibold text-[13.5px] transition-colors whitespace-nowrap">
+          Book Free Consultation
+        </a>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-[8px] border border-borderSubtle bg-bgCard text-textMain hover:border-emeraldMain/60 transition-colors shrink-0"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle navigation menu"
+        >
+          <i data-lucide="menu" class="w-5 h-5" id="menu-icon-open"></i>
+          <i data-lucide="x" class="w-5 h-5 hidden" id="menu-icon-close"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu" class="lg:hidden border-t border-borderSubtle bg-bgSecondary">
+      <nav class="site-container py-4 flex flex-col gap-1" aria-label="Mobile navigation">
+        <a href="#live-market" class="mobile-nav-link px-3 py-2.5 rounded-[8px] text-[15px] font-medium text-textMain hover:bg-bgCard">Live Market</a>
+        <a href="#services" class="mobile-nav-link px-3 py-2.5 rounded-[8px] text-[15px] font-medium text-textSub hover:text-textMain hover:bg-bgCard">Services</a>
+        <a href="#approach" class="mobile-nav-link px-3 py-2.5 rounded-[8px] text-[15px] font-medium text-textSub hover:text-textMain hover:bg-bgCard">Our Approach</a>
+        <a href="#reviews" class="mobile-nav-link px-3 py-2.5 rounded-[8px] text-[15px] font-medium text-textSub hover:text-textMain hover:bg-bgCard">Reviews</a>
+        <a href="#compliance" class="mobile-nav-link px-3 py-2.5 rounded-[8px] text-[15px] font-medium text-textSub hover:text-textMain hover:bg-bgCard">Compliance</a>
+        <div class="pt-3 mt-2 border-t border-borderSubtle flex flex-col gap-2.5">
+          <a href="#consultation" class="mobile-nav-link w-full text-center px-4 py-3 rounded-[8px] bg-emeraldMain hover:bg-emeraldDark text-[#051B12] font-semibold text-[14.5px]">
+            Book Free Consultation
+          </a>
+          <a data-whatsapp-link href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[8px] border border-borderSubtle bg-bgCard text-textMain text-[14px] font-medium hover:border-emeraldMain/60">
+            <i data-lucide="message-circle" class="w-4 h-4 text-emeraldMain"></i>
+            Join on WhatsApp
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- =========================================================
+         HERO SECTION — MOBILE-FIRST RESPONSIVE TWO-COLUMN
+         ========================================================= -->
+    <section id="home" class="hero-surface border-b border-borderSubtle/80">
+      <div class="site-container py-8 sm:py-11 lg:py-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+          <!-- Left Column: Positioning & Stacked Mobile CTAs -->
+          <div class="lg:col-span-5 min-w-0">
+            <div class="inline-flex items-center gap-2 text-[11px] sm:text-[11.5px] font-semibold tracking-[0.12em] uppercase text-emeraldMain mb-3.5">
+              <span class="w-2 h-2 rotate-45 bg-emeraldMain/85 rounded-[1px] shrink-0"></span>
+              <span>Indian Equity &amp; Derivatives Research</span>
+            </div>
+
+            <h1 class="font-display font-bold text-[30px] sm:text-[40px] lg:text-[46px] xl:text-[50px] leading-[1.12] tracking-[-0.025em] text-textMain mb-4">
+              Institutional-Grade Market Research &amp; Trading Advisory.
+            </h1>
+
+            <p class="text-[15px] sm:text-[16px] leading-[1.65] text-textSub mb-6 max-w-[540px]">
+              We help active traders and long-term investors navigate Indian equity markets with disciplined risk management, data-backed momentum research, and transparent market analysis.
+            </p>
+
+            <!-- Hero CTAs: Stacked full-width on mobile, inline on sm+ -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-5">
+              <a
+                data-whatsapp-link
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-5 py-3.5 sm:py-3 rounded-[8px] bg-emeraldMain hover:bg-emeraldDark text-[#051B12] font-semibold text-[14.5px] transition-colors"
+              >
+                <svg class="w-[18px] h-[18px] shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.82-4.2-4.97-4.4-.15-.2-1.19-1.58-1.19-3.01s.75-2.14 1.02-2.43c.27-.29.59-.36.79-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
+                </svg>
+                Join on WhatsApp
+              </a>
+              <a
+                href="#live-market"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 sm:py-3 rounded-[8px] border border-borderSubtle bg-bgCard hover:bg-bgElevated hover:border-emeraldMain/50 text-textMain font-medium text-[14.5px] transition-colors"
+              >
+                Explore Live Charts
+              </a>
+            </div>
+
+            <!-- Supporting Trust Strip -->
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] sm:text-[12.5px] text-textSub">
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="star" class="w-3.5 h-3.5 text-goldAccent fill-current shrink-0"></i>
+                Research-Led Analysis
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-emeraldMain shrink-0"></i>
+                Risk-First Approach
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-emeraldMain shrink-0"></i>
+                Transparent Communication
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Column: Live Market Overview Card (Edge-to-edge on mobile) -->
+          <div class="lg:col-span-7 min-w-0 w-full">
+            <div class="w-full rounded-[14px] sm:rounded-[16px] border border-borderSubtle bg-bgCard overflow-hidden shadow-[0_18px_46px_rgba(4,9,18,0.4)]">
+              <!-- Responsive Header — wraps cleanly without colliding or clipping -->
+              <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 sm:px-4 py-3 border-b border-borderSubtle bg-bgSecondary/90">
+                <div class="flex items-center flex-wrap gap-x-2 gap-y-1 min-w-0">
+                  <span class="text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.07em] text-textSub whitespace-nowrap">Live Market Overview</span>
+                  <span class="text-borderSubtle hidden sm:inline">|</span>
+                  <span id="hero-active-label" class="text-[12px] sm:text-[12.5px] font-bold uppercase tracking-[0.05em] text-emeraldMain">SENSEX</span>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="inline-flex items-center gap-1.5 text-[10.5px] sm:text-[11px] font-medium text-textSub px-2 py-0.5 rounded bg-bgPrimary/70 border border-borderSubtle whitespace-nowrap">
+                    <span class="w-1.5 h-1.5 rounded-full bg-goldAccent shrink-0"></span>
+                    BSE · Delayed
+                  </span>
+                  <button
+                    type="button"
+                    class="open-fullscreen-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] border border-borderSubtle bg-bgElevated hover:border-emeraldMain/60 text-[11.5px] font-medium text-textMain transition-colors whitespace-nowrap"
+                    aria-label="Open full-screen chart inside website"
+                  >
+                    <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-emeraldMain"></i>
+                    <span>Expand</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Inner Split: Chart (full width on mobile, 8/12 on md+) + Quick Switch Rail -->
+              <div class="grid grid-cols-1 md:grid-cols-12 w-full min-w-0">
+                <!-- Embedded Chart Stage (360px height on mobile, 340px on md+) -->
+                <div class="md:col-span-8 min-w-0 w-full h-[360px] md:h-[340px] bg-bgSecondary md:border-r border-borderSubtle tv-chart-stage">
+                  <div id="tv-hero-chart-container" class="w-full h-full"></div>
+                  <div id="tv-hero-chart-fallback" class="hidden absolute inset-0 flex-col items-center justify-center p-5 text-center bg-bgCard">
+                    <i data-lucide="wifi-off" class="w-6 h-6 text-textMuted mb-2"></i>
+                    <p class="text-[13.5px] font-semibold text-textMain">Live chart unavailable</p>
+                    <p class="text-[12px] text-textSub mt-1 max-w-xs">Verify your internet connection to load live BSE chart data from TradingView.</p>
+                  </div>
+                </div>
+
+                <!-- Right Focus Rail: 2-col compact grid on mobile, vertical stack on md+ -->
+                <div class="md:col-span-4 min-w-0 p-3 sm:p-3.5 flex flex-col justify-between bg-bgCard border-t md:border-t-0 border-borderSubtle">
+                  <div>
+                    <div class="text-[10.5px] uppercase tracking-[0.14em] text-textMuted font-semibold px-0.5 mb-2">
+                      Quick Switch (BSE)
+                    </div>
+                    <div id="hero-symbol-list" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-1 gap-1.5">
+                      <!-- Populated dynamically -->
+                    </div>
+                  </div>
+                  <div class="pt-3 mt-3 border-t border-borderSubtle/80 text-[10.5px] leading-[1.45] text-textMuted">
+                    Data via TradingView widgets (attribution retained). Exchange quotes may be delayed.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MAIN LIVE MARKET SECTION — 1 Interactive Chart + 1D/1W/1M
+         ========================================================= -->
+    <section id="live-market" class="section-space bg-bgSecondary border-b border-borderSubtle/80">
+      <div class="site-container">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6 reveal">
+          <div class="max-w-[640px]">
+            <div class="text-[12px] font-semibold tracking-[0.14em] uppercase text-emeraldMain mb-2">
+              Interactive Market Charts
+            </div>
+            <h2 class="font-display font-bold text-[26px] sm:text-[34px] lg:text-[38px] leading-[1.15] tracking-[-0.02em] text-textMain">
+              Indian Market Intelligence
+            </h2>
+            <p class="text-[14.5px] sm:text-[16px] text-textSub mt-2 leading-[1.6]">
+              Switch between verified Indian benchmark indices and large-cap equities, toggle Daily, Weekly, or Monthly intervals, or expand the chart inside our website.
+            </p>
+          </div>
+          <div class="rounded-[10px] border border-borderSubtle bg-bgPrimary/70 px-3.5 py-2.5 text-[12px] text-textSub max-w-[390px] leading-[1.5]">
+            <strong class="text-goldAccent font-semibold">Exchange Notice:</strong> Free TradingView widgets restrict direct <code class="text-textMain">NSE:*</code> embedding. Verified <strong class="text-textMain">BSE</strong> equivalents are used for reliable loading.
+          </div>
+        </div>
+
+        <!-- 5-Instrument Selector + 1D/1W/1M Timeframe & Full-Screen Controls -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4 reveal">
+          <div id="main-symbol-selector" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1 min-w-0" role="group" aria-label="Select market instrument">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+            <div class="inline-flex items-center rounded-[8px] border border-borderSubtle bg-bgPrimary p-1 gap-0.5" role="group" aria-label="Chart interval">
+              <button type="button" class="tf-btn px-3 py-1.5 rounded-[6px] text-[12px] text-textSub hover:text-textMain whitespace-nowrap" data-interval="D" aria-pressed="true">1D</button>
+              <button type="button" class="tf-btn px-3 py-1.5 rounded-[6px] text-[12px] text-textSub hover:text-textMain whitespace-nowrap" data-interval="W" aria-pressed="false">1W</button>
+              <button type="button" class="tf-btn px-3 py-1.5 rounded-[6px] text-[12px] text-textSub hover:text-textMain whitespace-nowrap" data-interval="M" aria-pressed="false">1M</button>
+            </div>
+
+            <button
+              type="button"
+              class="open-fullscreen-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-[8px] bg-bgCard border border-borderSubtle hover:border-emeraldMain/60 text-[13px] font-medium text-textMain transition-colors whitespace-nowrap"
+            >
+              <i data-lucide="maximize-2" class="w-4 h-4 text-emeraldMain"></i>
+              <span>Full-Screen</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Single Main Chart Frame (full width edge-to-edge) -->
+        <div class="w-full rounded-[14px] sm:rounded-[16px] border border-borderSubtle bg-bgCard overflow-hidden shadow-[0_18px_46px_rgba(4,9,18,0.34)] reveal">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 sm:px-5 py-3 border-b border-borderSubtle bg-bgPrimary/50">
+            <div class="flex items-center flex-wrap gap-2 min-w-0">
+              <i data-lucide="candlestick-chart" class="w-4 h-4 text-emeraldMain shrink-0"></i>
+              <span id="main-chart-title" class="text-[13.5px] sm:text-[14px] font-semibold text-textMain">SENSEX</span>
+              <span id="main-chart-symbol" class="text-[11px] sm:text-[11.5px] font-mono text-textSub px-2 py-0.5 rounded bg-bgCard border border-borderSubtle">BSE:SENSEX</span>
+              <span id="main-chart-tf" class="text-[11px] font-medium text-emeraldMain bg-emeraldMain/10 border border-emeraldMain/25 px-2 py-0.5 rounded">1D</span>
+            </div>
+            <button type="button" class="open-fullscreen-btn text-[12px] font-medium text-textSub hover:text-emeraldMain inline-flex items-center gap-1 transition-colors whitespace-nowrap">
+              Expand inside website
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <div class="w-full h-[380px] sm:h-[460px] lg:h-[520px] bg-bgSecondary tv-chart-stage">
+            <div id="tv-main-chart-container" class="w-full h-full"></div>
+            <div id="tv-main-chart-fallback" class="hidden absolute inset-0 flex-col items-center justify-center p-6 text-center bg-bgCard">
+              <i data-lucide="wifi-off" class="w-8 h-8 text-textMuted mb-3"></i>
+              <p class="text-[15px] font-semibold text-textMain">Chart could not be loaded</p>
+              <p class="text-[13px] text-textSub mt-1.5 max-w-md">
+                Please verify your internet connection or allow scripts from <span class="text-textMain">s3.tradingview.com</span>.
+              </p>
+              <button type="button" id="retry-chart-btn" class="mt-4 px-4 py-2 rounded-[8px] border border-borderSubtle bg-bgElevated text-[13px] font-medium text-textMain hover:border-emeraldMain/60">
+                Retry Loading Chart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Requested Interval & Data-Delay Disclosure -->
+        <div class="mt-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12px] leading-[1.55] text-textMuted">
+          <span>
+            Available chart intervals: Daily, Weekly and Monthly. Market data availability and delays depend on the exchange and data provider. TradingView attribution is kept visible per widget terms.
+          </span>
+          <a href="#consultation" class="text-emeraldMain hover:underline font-medium shrink-0">Discuss market outlook →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ADVISORY SERVICES
+         ========================================================= -->
+    <section id="services" class="section-space bg-bgPrimary border-b border-borderSubtle/80">
+      <div class="site-container">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10 reveal">
+          <div class="max-w-[580px]">
+            <div class="text-[12px] font-semibold tracking-[0.14em] uppercase text-emeraldMain mb-2">
+              Advisory Services
+            </div>
+            <h2 class="font-display font-bold text-[26px] sm:text-[34px] lg:text-[38px] leading-[1.15] tracking-[-0.02em] text-textMain">
+              Research That Supports Better Decisions
+            </h2>
+          </div>
+          <p class="text-[14.5px] sm:text-[15px] text-textSub max-w-[380px] leading-[1.6]">
+            Structured research tracks tailored to distinct horizons, capital profiles, and risk tolerances.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 reveal">
+          <!-- 01 Equity Research -->
+          <article class="md:col-span-7 min-w-0 surface-interactive rounded-[14px] sm:rounded-[16px] border border-borderSubtle bg-bgCard p-5 sm:p-7 flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <span class="w-11 h-11 rounded-[10px] bg-emeraldMain/12 border border-emeraldMain/25 flex items-center justify-center text-emeraldMain shrink-0">
+                  <i data-lucide="line-chart" class="w-5 h-5"></i>
+                </span>
+                <span class="font-display text-[13px] font-semibold text-textMuted tabular-nums">01</span>
+              </div>
+              <h3 class="font-display font-bold text-[19px] sm:text-[21px] text-textMain mb-2">
+                Equity Research &amp; Long-Term Investing
+              </h3>
+              <p class="text-[14.5px] sm:text-[15px] text-textSub leading-[1.65] max-w-[540px]">
+                Fundamental research, stock analysis and long-term investment perspectives grounded in earnings quality, balance-sheet resilience, and sector positioning.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-borderSubtle/80 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-2 text-[11.5px] text-textSub">
+                <span class="px-2.5 py-1 rounded-[6px] bg-bgSecondary border border-borderSubtle">Fundamental Reports</span>
+                <span class="px-2.5 py-1 rounded-[6px] bg-bgSecondary border border-borderSubtle">Sector Reviews</span>
+              </div>
+              <button type="button" class="service-learn-btn inline-flex items-center gap-1 text-[13.5px] font-semibold text-emeraldMain hover:text-textMain transition-colors" data-service="equity">
+                Learn More <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 02 Swing Trading -->
+          <article class="md:col-span-5 min-w-0 surface-interactive rounded-[14px] sm:rounded-[16px] border border-borderSubtle bg-bgElevated p-5 sm:p-7 flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <span class="w-11 h-11 rounded-[10px] bg-emeraldMain/12 border border-emeraldMain/25 flex items-center justify-center text-emeraldMain shrink-0">
+                  <i data-lucide="trending-up" class="w-5 h-5"></i>
+                </span>
+                <span class="font-display text-[13px] font-semibold text-textMuted tabular-nums">02</span>
+              </div>
+              <h3 class="font-display font-bold text-[19px] sm:text-[21px] text-textMain mb-2">
+                Swing Trading &amp; Momentum Insights
+              </h3>
+              <p class="text-[14.5px] sm:text-[15px] text-textSub leading-[1.65]">
+                Technical analysis, market momentum and structured swing trading research focused on clear levels, breakout validation, and defined holding horizons.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-borderSubtle/80 flex items-center justify-between gap-3">
+              <span class="text-[12px] text-textMuted">Multi-timeframe framework</span>
+              <button type="button" class="service-learn-btn inline-flex items-center gap-1 text-[13.5px] font-semibold text-emeraldMain hover:text-textMain transition-colors" data-service="swing">
+                Learn More <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 03 F&O -->
+          <article class="md:col-span-5 min-w-0 surface-interactive rounded-[14px] sm:rounded-[16px] border border-borderSubtle bg-bgSecondary p-5 sm:p-7 flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-4">
+                <span class="w-11 h-11 rounded-[10px] bg-marketNeg/10 border border-marketNeg/30 flex items-center justify-center text-marketNeg shrink-0">
+                  <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                </span>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-[6px] border border-marketNeg/30 bg-marketNeg/10 text-[10.5px] font-semibold text-marketNeg uppercase tracking-wider">
+                  High-Risk
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-[19px] sm:text-[21px] text-textMain mb-2">
+                F&amp;O Risk-Managed Strategies
+              </h3>
+              <p class="text-[14.5px] sm:text-[15px] text-textSub leading-[1.65]">
+                Research-led derivatives strategies emphasizing position sizing and risk awareness for experienced participants who understand leverage risk.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-borderSubtle/80 flex items-center justify-between gap-3">
+              <span class="text-[12px] text-textMuted">03 · Hedged setups</span>
+              <button type="button" class="service-learn-btn inline-flex items-center gap-1 text-[13.5px] font-semibold text-emeraldMain hover:text-textMain transition-colors" data-service="fno">
+                Learn More <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 04 Portfolio Review -->
+          <article class="md:col-span-7 min-w-0 surface-interactive rounded-[14px] sm:rounded-[16px] border border-borderSubtle bg-bgCard p-5 sm:p-7 flex flex-col justify-between gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-start">
+              <div class="sm:col-span-7">
+                <div class="flex items-start justify-between gap-4 mb-4">
+                  <span class="w-11 h-11 rounded-[10px] bg-goldAccent/12 border border-goldAccent/30 flex items-center justify-center text-goldAccent shrink-0">
+                    <i data-lucide="briefcase" class="w-5 h-5"></i>
+                  </span>
+                </div>
+                <h3 class="font-display font-bold text-[19px] sm:text-[21px] text-textMain mb-2">
+                  Portfolio Review &amp; Restructuring
+                </h3>
+                <p class="text-[14.5px] sm:text-[15px] text-textSub leading-[1.65]">
+                  Portfolio evaluation, asset allocation insights and strategy reviews to identify concentration risk, lagging holdings, and alignment with long-term goals.
+                </p>
+              </div>
+              <div class="sm:col-span-5 rounded-[12px] border border-borderSubtle bg-bgSecondary p-4">
+                <div class="flex items-center justify-between mb-2.5">
+                  <span class="text-[10.5px] uppercase tracking-[0.12em] text-textMuted font-semibold">Review Scope</span>
+                  <span class="font-display text-[12px] font-semibold text-textMuted tabular-nums">04</span>
+                </div>
+                <ul class="space-y-2 text-[13px] text-textSub">
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emeraldMain shrink-0"></i>Sector concentration audit</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emeraldMain shrink-0"></i>Risk–allocation mapping</li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emeraldMain shrink-0"></i>Underperformer diagnostics</li>
+                </ul>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-borderSubtle/80 flex items-center justify-between gap-3">
+              <span class="text-[12px] text-textMuted">One-on-one diagnostic consultation</span>
+              <button type="button" class="service-learn-btn inline-flex items-center gap-1 text-[13.5px] font-semibold text-emeraldMain hover:text-textMain transition-colors" data-service="portfolio">
+                Learn More <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         WHY CHOOSE US / OUR APPROACH
+         ========================================================= -->
+    <section id="approach" class="section-space bg-bgSecondary border-b border-borderSubtle/80">
+      <div class="site-container">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-12 items-start">
+          <div class="lg:col-span-7 min-w-0 reveal">
+            <div class="text-[12px] font-semibold tracking-[0.14em] uppercase text-emeraldMain mb-2">
+              Why Choose Us
+            </div>
+            <h2 class="font-display font-bold text-[26px] sm:text-[34px] lg:text-[38px] leading-[1.15] tracking-[-0.02em] text-textMain mb-3.5">
+              A Disciplined Approach to Market Participation
+            </h2>
+            <p class="text-[15px] text-textSub leading-[1.65] mb-7 max-w-[580px]">
+              Markets reward preparation over impulse. Our methodology emphasizes structured analysis, clearly defined risk boundaries, and transparent client communication.
+            </p>
+
+            <div class="divide-y divide-borderSubtle border-t border-b border-borderSubtle">
+              <div class="py-5 flex gap-3.5 sm:gap-4">
+                <span class="w-10 h-10 rounded-[10px] bg-bgCard border border-borderSubtle flex items-center justify-center text-emeraldMain shrink-0 mt-0.5">
+                  <i data-lucide="search-check" class="w-5 h-5"></i>
+                </span>
+                <div class="min-w-0">
+                  <h3 class="font-display font-semibold text-[17px] text-textMain mb-1">Research-Driven Decisions</h3>
+                  <p class="text-[14px] sm:text-[14.5px] text-textSub leading-[1.6]">Every market view starts with structured fundamental and technical screening—never speculative rumours.</p>
+                </div>
+              </div>
+              <div class="py-5 flex gap-3.5 sm:gap-4">
+                <span class="w-10 h-10 rounded-[10px] bg-bgCard border border-borderSubtle flex items-center justify-center text-emeraldMain shrink-0 mt-0.5">
+                  <i data-lucide="shield-check" class="w-5 h-5"></i>
+                </span>
+                <div class="min-w-0">
+                  <h3 class="font-display font-semibold text-[17px] text-textMain mb-1">Risk Management Focus</h3>
+                  <p class="text-[14px] sm:text-[14.5px] text-textSub leading-[1.6]">Capital preservation comes first, with position sizing, invalidation levels, and volatility awareness.</p>
+                </div>
+              </div>
+              <div class="py-5 flex gap-3.5 sm:gap-4">
+                <span class="w-10 h-10 rounded-[10px] bg-bgCard border border-borderSubtle flex items-center justify-center text-emeraldMain shrink-0 mt-0.5">
+                  <i data-lucide="message-square-text" class="w-5 h-5"></i>
+                </span>
+                <div class="min-w-0">
+                  <h3 class="font-display font-semibold text-[17px] text-textMain mb-1">Transparent Communication</h3>
+                  <p class="text-[14px] sm:text-[14.5px] text-textSub leading-[1.6]">Clear rationale, realistic expectations, and zero claims of guaranteed returns or assured profits.</p>
+                </div>
+              </div>
+              <div class="py-5 flex gap-3.5 sm:gap-4">
+                <span class="w-10 h-10 rounded-[10px] bg-bgCard border border-borderSubtle flex items-center justify-center text-emeraldMain shrink-0 mt-0.5">
+                  <i data-lucide="radar" class="w-5 h-5"></i>
+                </span>
+                <div class="min-w-0">
+                  <h3 class="font-display font-semibold text-[17px] text-textMain mb-1">Consistent Market Monitoring</h3>
+                  <p class="text-[14px] sm:text-[14.5px] text-textSub leading-[1.6]">Pre-market context, index breadth reviews, and post-session wrap-ups keep your outlook current.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 min-w-0 reveal">
+            <div class="rounded-[16px] border border-borderSubtle bg-bgCard p-5 sm:p-7">
+              <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-borderSubtle">
+                <span class="text-[12px] font-semibold uppercase tracking-[0.12em] text-textSub">Agency Snapshot</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-goldAccent/12 border border-goldAccent/30 text-goldAccent">Illustrative</span>
+              </div>
+
+              <div class="space-y-6">
+                <div class="flex items-baseline justify-between gap-4 pb-5 border-b border-borderSubtle/70">
+                  <div>
+                    <div class="font-display font-bold text-[32px] sm:text-[34px] leading-none text-textMain tabular-nums">
+                      <span class="counter" data-target="5" data-suffix="+">5+</span>
+                    </div>
+                    <div class="text-[13.5px] text-textSub mt-1.5">Years Experience</div>
+                  </div>
+                  <i data-lucide="award" class="w-5 h-5 text-goldAccent shrink-0"></i>
+                </div>
+                <div class="flex items-baseline justify-between gap-4 pb-5 border-b border-borderSubtle/70">
+                  <div>
+                    <div class="font-display font-bold text-[32px] sm:text-[34px] leading-none text-textMain tabular-nums">
+                      <span class="counter" data-target="1200" data-suffix="+" data-format="comma">1,200+</span>
+                    </div>
+                    <div class="text-[13.5px] text-textSub mt-1.5">Active Clients</div>
+                  </div>
+                  <i data-lucide="users" class="w-5 h-5 text-emeraldMain shrink-0"></i>
+                </div>
+                <div class="flex items-baseline justify-between gap-4">
+                  <div>
+                    <div class="font-display font-bold text-[24px] sm:text-[26px] leading-tight text-emeraldMain">Daily Updates</div>
+                    <div class="text-[13.5px] text-textSub mt-1.5">Structured Market Briefings</div>
+                  </div>
+                  <i data-lucide="calendar-check-2" class="w-5 h-5 text-emeraldMain shrink-0"></i>
+                </div>
+              </div>
+
+              <p class="mt-6 pt-4 border-t border-borderSubtle/80 text-[12px] leading-[1.55] text-textMuted">
+                Temporary demonstration placeholders — replace with verified agency figures before commercial launch.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CREDENTIALS & COMPLIANCE
+         ========================================================= -->
+    <section id="compliance" class="py-12 sm:py-16 bg-bgPrimary border-b border-borderSubtle/80">
+      <div class="site-container reveal">
+        <div class="relative rounded-[16px] border border-borderSubtle bg-bgCard p-5 sm:p-8 overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-goldAccent/80 via-goldAccent/25 to-transparent" aria-hidden="true"></div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-5 min-w-0">
+              <div class="inline-flex items-center gap-2 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-goldAccent mb-2">
+                <i data-lucide="file-shield" class="w-4 h-4"></i>
+                Credentials &amp; Compliance
+              </div>
+              <h2 class="font-display font-bold text-[22px] sm:text-[26px] text-textMain mb-3">
+                Regulatory Transparency
+              </h2>
+              <div class="inline-flex items-start gap-2.5 p-3 rounded-[10px] border border-goldAccent/30 bg-goldAccent/8 text-[13px] leading-[1.55] text-textMain">
+                <i data-lucide="alert-circle" class="w-[18px] h-[18px] text-goldAccent shrink-0 mt-0.5"></i>
+                <span data-config="complianceNotice">Registration and compliance information to be updated after agency verification.</span>
+              </div>
+            </div>
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5 min-w-0">
+              <div class="rounded-[10px] border border-borderSubtle bg-bgSecondary p-4">
+                <div class="text-[11px] uppercase tracking-[0.12em] text-textMuted font-semibold mb-1">Registration Category</div>
+                <div class="text-[13.5px] font-medium text-textMain" data-config="complianceCategory">Research Analyst / Investment Adviser (Pending Verification)</div>
+              </div>
+              <div class="rounded-[10px] border border-borderSubtle bg-bgSecondary p-4">
+                <div class="text-[11px] uppercase tracking-[0.12em] text-textMuted font-semibold mb-1">Registration Number</div>
+                <div class="text-[13.5px] font-mono text-textSub" data-config="complianceRegNumber">Pending Agency Verification</div>
+              </div>
+              <div class="rounded-[10px] border border-borderSubtle bg-bgSecondary p-4">
+                <div class="text-[11px] uppercase tracking-[0.12em] text-textMuted font-semibold mb-1">Grievance Desk</div>
+                <div class="text-[13.5px] text-textSub" data-config="complianceGrievance">Placeholder — Grievance email &amp; phone to be added</div>
+              </div>
+              <div class="rounded-[10px] border border-borderSubtle bg-bgSecondary p-4">
+                <div class="text-[11px] uppercase tracking-[0.12em] text-textMuted font-semibold mb-1">Advisory Scope</div>
+                <div class="text-[13.5px] text-textSub">No brokerage, trade execution, or custody services are offered on this website.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONSULTATION FORM — FRONTEND-ONLY WHATSAPP ENQUIRY SYSTEM
+         No backend, no database, no localStorage of customer info.
+         ========================================================= -->
+    <section id="consultation" class="section-space bg-bgSecondary border-b border-borderSubtle/80">
+      <div class="site-container">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+          <!-- Left Column -->
+          <div class="lg:col-span-5 min-w-0 reveal">
+            <div class="text-[12px] font-semibold tracking-[0.14em] uppercase text-emeraldMain mb-2">
+              Consultation
+            </div>
+            <h2 class="font-display font-bold text-[26px] sm:text-[34px] lg:text-[38px] leading-[1.15] tracking-[-0.02em] text-textMain mb-3.5">
+              Let's Discuss Your Financial Goals
+            </h2>
+            <p class="text-[14.5px] sm:text-[15.5px] text-textSub leading-[1.65] mb-6">
+              Fill out the enquiry form to generate a structured WhatsApp message addressed directly to our advisory desk. You can review the message before pressing <strong>Send</strong> in WhatsApp.
+            </p>
+
+            <!-- Direct Channels -->
+            <div class="space-y-3 mb-5">
+              <a data-whatsapp-link href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-3 p-3.5 rounded-[10px] border border-borderSubtle bg-bgCard hover:border-emeraldMain/50 transition-colors">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-9 h-9 rounded-[8px] bg-emeraldMain/14 text-emeraldMain flex items-center justify-center shrink-0">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  </span>
+                  <div class="min-w-0">
+                    <div class="text-[11.5px] text-textMuted">Direct WhatsApp Desk</div>
+                    <div class="text-[14px] font-semibold text-textMain truncate" data-config="phoneDisplay">+91 95757 48668</div>
+                  </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-textMuted shrink-0"></i>
+              </a>
+              <a data-email-link href="#" class="flex items-center justify-between gap-3 p-3.5 rounded-[10px] border border-borderSubtle bg-bgCard hover:border-emeraldMain/50 transition-colors">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-9 h-9 rounded-[8px] bg-bgElevated text-goldAccent flex items-center justify-center shrink-0">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                  </span>
+                  <div class="min-w-0">
+                    <div class="text-[11.5px] text-textMuted">Email</div>
+                    <div class="text-[14px] font-semibold text-textMain truncate" data-config="email">advisory@apexmarket-demo.in</div>
+                  </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-textMuted shrink-0"></i>
+              </a>
+            </div>
+
+            <div class="rounded-[10px] border border-borderSubtle bg-bgCard/80 p-3.5 text-[12px] leading-[1.55] text-textSub">
+              <strong class="text-textMain">Privacy Note:</strong> Your details are never saved in browser storage or sent to a third-party database. They are only formatted into a prefilled WhatsApp message when you give consent below.
+            </div>
+          </div>
+
+          <!-- Right Column: WhatsApp Enquiry Form -->
+          <div class="lg:col-span-7 min-w-0 reveal">
+            <div class="rounded-[16px] border border-borderSubtle bg-bgElevated p-5 sm:p-8 shadow-[0_20px_52px_rgba(4,9,18,0.34)]">
+              <h3 class="font-display font-bold text-[20px] sm:text-[21px] text-textMain mb-1">Start a WhatsApp Enquiry</h3>
+              <p class="text-[13.5px] text-textSub mb-5">Fields marked <span class="text-marketNeg">*</span> are required.</p>
+
+              <div id="form-error-banner" role="alert" class="hidden mb-5 p-3.5 rounded-[10px] border border-marketNeg/40 bg-marketNeg/10 text-[13px] text-textMain items-start gap-2.5">
+                <i data-lucide="alert-triangle" class="w-[18px] h-[18px] text-marketNeg shrink-0 mt-0.5"></i>
+                <span id="form-error-text">Please review the highlighted fields below.</span>
+              </div>
+
+              <form id="consultation-form" novalidate class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <!-- Full Name -->
+                  <div>
+                    <label for="fullName" class="block text-[13px] font-medium text-textMain mb-1.5">Full Name <span class="text-marketNeg">*</span></label>
+                    <input
+                      type="text"
+                      id="fullName"
+                      name="fullName"
+                      autocomplete="name"
+                      placeholder="e.g., Rahul Sharma"
+                      required
+                      class="w-full px-3.5 py-2.5 rounded-[8px] border border-borderSubtle bg-bgPrimary/80 text-textMain placeholder-textMuted text-[15px] focus:border-emeraldMain focus:ring-2 focus:ring-emeraldMain/20 focus:outline-none"
+                    />
+                    <p id="fullName-error" class="hidden mt-1 text-[12px] text-marketNeg"></p>
+                  </div>
+
+                  <!-- Mobile Number -->
+                  <div>
+                    <label for="mobileNumber" class="block text-[13px] font-medium text-textMain mb-1.5">Mobile Number <span class="text-marketNeg">*</span></label>
+                    <div class="flex rounded-[8px] overflow-hidden border border-borderSubtle focus-within:border-emeraldMain focus-within:ring-2 focus-within:ring-emeraldMain/20 bg-bgPrimary/80">
+                      <span class="inline-flex items-center px-3 bg-bgCard border-r border-borderSubtle text-[13.5px] text-textSub select-none">+91</span>
+                      <input
+                        type="tel"
+                        id="mobileNumber"
+                        name="mobileNumber"
+                        autocomplete="tel-national"
+                        inputmode="numeric"
+                        maxlength="12"
+                        placeholder="98765 43210"
+                        required
+                        class="w-full px-3.5 py-2.5 bg-transparent text-textMain placeholder-textMuted text-[15px] tabular-nums focus:outline-none"
+                      />
+                    </div>
+                    <p id="mobileNumber-error" class="hidden mt-1 text-[12px] text-marketNeg"></p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <!-- Trading Experience -->
+                  <div>
+                    <label for="experience" class="block text-[13px] font-medium text-textMain mb-1.5">Trading Experience <span class="text-marketNeg">*</span></label>
+                    <select
+                      id="experience"
+                      name="experience"
+                      required
+                      class="custom-select w-full px-3.5 py-2.5 rounded-[8px] border border-borderSubtle bg-bgPrimary/80 text-textMain text-[15px] focus:border-emeraldMain focus:ring-2 focus:ring-emeraldMain/20 focus:outline-none"
+                    >
+                      <option value="">Select experience</option>
+                      <option value="Beginner">Beginner</option>
+                      <option value="Intermediate">Intermediate</option>
+                      <option value="Professional">Professional</option>
+                    </select>
+                    <p id="experience-error" class="hidden mt-1 text-[12px] text-marketNeg"></p>
+                  </div>
+
+                  <!-- Interested Service -->
+                  <div>
+                    <label for="serviceInterest" class="block text-[13px] font-medium text-textMain mb-1.5">Interested Service <span class="text-marketNeg">*</span></label>
+                    <select
+                      id="serviceInterest"
+                      name="serviceInterest"
+                      required
+                      class="custom-select w-full px-3.5 py-2.5 rounded-[8px] border border-borderSubtle bg-bgPrimary/80 text-textMain text-[15px] focus:border-emeraldMain focus:ring-2 focus:ring-emeraldMain/20 focus:outline-none"
+                    >
+                      <option value="">Select service</option>
+                      <option value="Equity Research & Long-Term Investing">Equity Research &amp; Long-Term Investing</option>
+                      <option value="Swing Trading & Momentum Insights">Swing Trading &amp; Momentum Insights</option>
+                      <option value="F&O Risk-Managed Strategies">F&amp;O Risk-Managed Strategies</option>
+                      <option value="Portfolio Review & Restructuring">Portfolio Review &amp; Restructuring</option>
+                      <option value="General Advisory Inquiry">General Advisory Inquiry</option>
+                    </select>
+                    <p id="serviceInterest-error" class="hidden mt-1 text-[12px] text-marketNeg"></p>
+                  </div>
+                </div>
+
+                <!-- Message / Query -->
+                <div>
+                  <label for="queryMessage" class="block text-[13px] font-medium text-textMain mb-1.5">Message / Query</label>
+                  <textarea
+                    id="queryMessage"
+                    name="queryMessage"
+                    rows="3"
+                    placeholder="Briefly describe your goals or questions..."
+                    class="w-full px-3.5 py-2.5 rounded-[8px] border border-borderSubtle bg-bgPrimary/80 text-textMain placeholder-textMuted text-[15px] focus:border-emeraldMain focus:ring-2 focus:ring-emeraldMain/20 focus:outline-none resize-y"
+                  ></textarea>
+                </div>
+
+                <!-- Consent Checkbox -->
+                <div class="pt-1">
+                  <label for="contactConsent" class="flex items-start gap-2.5 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      id="contactConsent"
+                      name="contactConsent"
+                      required
+                      class="mt-1 w-4 h-4 rounded border-borderSubtle bg-bgPrimary text-emeraldMain focus:ring-emeraldMain shrink-0 accent-[#1EB980]"
+                    />
+                    <span class="text-[12.5px] leading-[1.55] text-textSub">
+                      I consent to share these enquiry details in a prefilled WhatsApp message so <span class="text-textMain" data-config="brandName">Apex Market Advisory</span> can contact me regarding my request. <span class="text-marketNeg">*</span>
+                    </span>
+                  </label>
+                  <p id="contactConsent-error" class="hidden mt-1 text-[12px] text-marketNeg pl-6"></p>
+                </div>
+
+                <button
+                  type="submit"
+                  id="submit-btn"
+                  class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-[8px] bg-emeraldMain hover:bg-emeraldDark text-[#051B12] font-semibold text-[15px] transition-colors cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+                >
+                  <span id="submit-spinner" class="hidden w-4 h-4 border-2 border-[#051B12]/30 border-t-[#051B12] rounded-full animate-spin"></span>
+                  <svg id="submit-wa-icon" class="w-[18px] h-[18px] shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.82-4.2-4.97-4.4-.15-.2-1.19-1.58-1.19-3.01s.75-2.14 1.02-2.43c.27-.29.59-.36.79-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
+                  </svg>
+                  <span id="submit-label">Send Enquiry on WhatsApp</span>
+                </button>
+              </form>
+
+              <!-- Honest WhatsApp Handoff Panel (Never claims message was received) -->
+              <div id="form-result" class="hidden rounded-[12px] border border-emeraldMain/40 bg-emeraldMain/10 p-5 sm:p-6 text-center">
+                <span class="w-12 h-12 rounded-full bg-emeraldMain/20 text-emeraldMain flex items-center justify-center mx-auto mb-3.5">
+                  <i data-lucide="external-link" class="w-6 h-6"></i>
+                </span>
+                <h4 class="font-display font-bold text-[19px] text-textMain mb-2">WhatsApp Message Ready</h4>
+                <p id="form-result-summary" class="text-[14px] text-textSub leading-[1.6] max-w-md mx-auto mb-4"></p>
+                <div class="text-left text-[12.5px] bg-bgPrimary/75 border border-borderSubtle rounded-[8px] px-4 py-3 mb-5 leading-[1.55] text-textSub">
+                  <strong class="text-goldAccent">Action required:</strong> Your enquiry has <strong>not</strong> been received yet. Review the prefilled message and tap <strong>Send</strong> inside WhatsApp to complete your submission.
+                </div>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5">
+                  <a
+                    id="wa-fallback-link"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[8px] bg-emeraldMain hover:bg-emeraldDark text-[#051B12] font-semibold text-[14px] transition-colors"
+                  >
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    Open WhatsApp Chat
+                  </a>
+                  <button type="button" id="reset-form-btn" class="px-4 py-3 rounded-[8px] border border-borderSubtle bg-bgPrimary hover:border-emeraldMain/50 text-[13.5px] font-medium text-textSub hover:text-textMain">
+                    Edit Enquiry
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TESTIMONIALS
+         ========================================================= -->
+    <section id="reviews" class="section-space bg-bgPrimary border-b border-borderSubtle/80">
+      <div class="site-container">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10 reveal">
+          <div>
+            <div class="text-[12px] font-semibold tracking-[0.14em] uppercase text-emeraldMain mb-2">
+              Client Perspectives
+            </div>
+            <h2 class="font-display font-bold text-[26px] sm:text-[34px] lg:text-[38px] leading-[1.15] tracking-[-0.02em] text-textMain">
+              Experiences That Build Confidence
+            </h2>
+          </div>
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-[8px] border border-goldAccent/30 bg-goldAccent/8 text-[12px] text-goldAccent w-fit">
+            <i data-lucide="info" class="w-3.5 h-3.5 shrink-0"></i>
+            Sample demonstration reviews
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-borderSubtle border-t border-b border-borderSubtle reveal">
+          <figure class="py-7 md:py-8 md:pr-7 flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex items-center gap-1 text-goldAccent mb-3.5">
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              </div>
+              <blockquote class="text-[15px] leading-[1.68] text-textMain/95">
+                “Their structured briefings and emphasis on risk sizing helped me replace impulsive trades with a far more disciplined review process.”
+              </blockquote>
+            </div>
+            <figcaption class="flex items-center gap-3 pt-2">
+              <span class="w-9 h-9 rounded-full bg-bgCard border border-borderSubtle flex items-center justify-center font-display font-bold text-[12px] text-emeraldMain shrink-0">AK</span>
+              <div>
+                <div class="text-[14px] font-semibold text-textMain">A. Kulkarni <span class="text-[11px] font-normal text-textMuted">(Sample)</span></div>
+                <div class="text-[12px] text-textMuted">Pune</div>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="py-7 md:py-8 md:px-7 flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex items-center gap-1 text-goldAccent mb-3.5">
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              </div>
+              <blockquote class="text-[15px] leading-[1.68] text-textMain/95">
+                “Clarity stood out immediately. Instead of hype or unrealistic promises, every equity note focused on fundamentals and downside risk.”
+              </blockquote>
+            </div>
+            <figcaption class="flex items-center gap-3 pt-2">
+              <span class="w-9 h-9 rounded-full bg-bgCard border border-borderSubtle flex items-center justify-center font-display font-bold text-[12px] text-goldAccent shrink-0">NM</span>
+              <div>
+                <div class="text-[14px] font-semibold text-textMain">N. Mehta <span class="text-[11px] font-normal text-textMuted">(Sample)</span></div>
+                <div class="text-[12px] text-textMuted">Mumbai</div>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="py-7 md:py-8 md:pl-7 flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex items-center gap-1 text-goldAccent mb-3.5">
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 text-textMuted"></i>
+              </div>
+              <blockquote class="text-[15px] leading-[1.68] text-textMain/95">
+                “The portfolio review uncovered sector concentration I had overlooked for years. Communication throughout was calm and professional.”
+              </blockquote>
+            </div>
+            <figcaption class="flex items-center gap-3 pt-2">
+              <span class="w-9 h-9 rounded-full bg-bgCard border border-borderSubtle flex items-center justify-center font-display font-bold text-[12px] text-emeraldMain shrink-0">SR</span>
+              <div>
+                <div class="text-[14px] font-semibold text-textMain">S. Rao <span class="text-[11px] font-normal text-textMuted">(Sample)</span></div>
+                <div class="text-[12px] text-textMuted">Bengaluru</div>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FINAL CTA
+         ========================================================= -->
+    <section class="py-12 sm:py-16 lg:py-20 bg-bgPrimary">
+      <div class="site-container reveal">
+        <div class="rounded-[16px] sm:rounded-[18px] border border-borderSubtle bg-bgCard px-5 py-10 sm:px-12 sm:py-14 text-center">
+          <div class="max-w-[620px] mx-auto">
+            <h2 class="font-display font-bold text-[26px] sm:text-[36px] leading-[1.15] tracking-[-0.02em] text-textMain mb-3">
+              Make Your Next Market Decision More Informed.
+            </h2>
+            <p class="text-[14.5px] sm:text-[15.5px] text-textSub leading-[1.65] mb-6">
+              Start a conversation with our team and explore our research and advisory services.
+            </p>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+              <a data-whatsapp-link href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-3 rounded-[8px] bg-emeraldMain hover:bg-emeraldDark text-[#051B12] font-semibold text-[14.5px] transition-colors">
+                <i data-lucide="message-circle" class="w-[18px] h-[18px]"></i>
+                Connect on WhatsApp
+              </a>
+              <a href="#consultation" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 sm:py-3 rounded-[8px] border border-borderSubtle bg-bgSecondary hover:bg-bgElevated hover:border-emeraldMain/50 text-textMain font-semibold text-[14.5px] transition-colors">
+                Book a Consultation
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER (Extra bottom padding on mobile for floating button)
+       ========================================================= -->
+  <footer class="bg-[#0B1322] border-t border-borderSubtle pt-12 pb-24 sm:pb-10">
+    <div class="site-container">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-9 pb-10 border-b border-borderSubtle">
+        <div class="lg:col-span-4 min-w-0">
+          <a href="#home" class="inline-flex items-center gap-2.5 mb-3.5">
+            <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M18 3L5 8.2V17.4C5 25.1 10.4 31 18 33C25.6 31 31 25.1 31 17.4V8.2L18 3Z" fill="#192942" stroke="#D6B56D" stroke-width="2"/>
+              <path d="M10.5 22L15.5 14L19.5 18.5L25.5 11.5" stroke="#1EB980" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="font-display font-bold text-[15.5px] uppercase tracking-[0.04em] text-textMain" data-config="brandName">Apex Market Advisory</span>
+          </a>
+          <p class="text-[13.5px] text-textSub leading-[1.68] max-w-[320px] mb-4">
+            Indian stock market research and advisory agency focused on disciplined analysis, risk awareness, and transparent client communication.
+          </p>
+          <div class="flex items-center gap-2">
+            <a data-social="instagram" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 rounded-[8px] border border-borderSubtle bg-bgSecondary flex items-center justify-center text-textSub hover:text-emeraldMain hover:border-emeraldMain/50 transition-colors">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a data-social="youtube" href="#" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-9 h-9 rounded-[8px] border border-borderSubtle bg-bgSecondary flex items-center justify-center text-textSub hover:text-emeraldMain hover:border-emeraldMain/50 transition-colors">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+            </a>
+            <a data-social="telegram" href="#" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="w-9 h-9 rounded-[8px] border border-borderSubtle bg-bgSecondary flex items-center justify-center text-textSub hover:text-emeraldMain hover:border-emeraldMain/50 transition-colors">
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2">
+          <h4 class="font-display font-semibold text-[13px] text-textMain uppercase tracking-[0.08em] mb-3">Quick Links</h4>
+          <ul class="space-y-2 text-[13.5px] text-textSub">
+            <li><a href="#home" class="hover:text-emeraldMain transition-colors">Home</a></li>
+            <li><a href="#live-market" class="hover:text-emeraldMain transition-colors">Live Market</a></li>
+            <li><a href="#services" class="hover:text-emeraldMain transition-colors">Services</a></li>
+            <li><a href="#approach" class="hover:text-emeraldMain transition-colors">Why Us</a></li>
+            <li><a href="#reviews" class="hover:text-emeraldMain transition-colors">Reviews</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-4 min-w-0">
+          <h4 class="font-display font-semibold text-[13px] text-textMain uppercase tracking-[0.08em] mb-3">Contact</h4>
+          <ul class="space-y-2.5 text-[13.5px] text-textSub">
+            <li class="flex items-start gap-2">
+              <i data-lucide="phone" class="w-4 h-4 text-emeraldMain shrink-0 mt-0.5"></i>
+              <a data-phone-link href="#" class="hover:text-textMain" data-config="phoneDisplay">+91 95757 48668</a>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="mail" class="w-4 h-4 text-emeraldMain shrink-0 mt-0.5"></i>
+              <a data-email-link href="#" class="hover:text-textMain break-all" data-config="email">advisory@apexmarket-demo.in</a>
+            </li>
+            <li class="flex items-start gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-emeraldMain shrink-0 mt-0.5"></i>
+              <span data-config="address">Office Address Placeholder, Business District, Mumbai, Maharashtra, India</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2">
+          <h4 class="font-display font-semibold text-[13px] text-textMain uppercase tracking-[0.08em] mb-3">Legal</h4>
+          <ul class="space-y-2 text-[13.5px] text-textSub">
+            <li><button type="button" class="legal-btn hover:text-emeraldMain text-left" data-legal="privacy">Privacy Policy</button></li>
+            <li><button type="button" class="legal-btn hover:text-emeraldMain text-left" data-legal="terms">Terms &amp; Conditions</button></li>
+            <li><button type="button" class="legal-btn hover:text-emeraldMain text-left" data-legal="disclaimer">Risk Disclaimer</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="my-6 rounded-[10px] border border-borderSubtle bg-bgSecondary/80 px-4 py-3.5">
+        <p class="text-[12px] sm:text-[12.5px] leading-[1.6] text-textSub">
+          <strong class="text-textMain">Mandatory Disclaimer:</strong>
+          Investments in securities market are subject to market risks. Read all related documents carefully before investing. Registration details will be updated upon agency verification. This website does not execute trades or offer brokerage services.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[12px] text-textMuted">
+        <p>© <span id="current-year"></span> <span data-config="brandName">Apex Market Advisory</span>. Temporary demo brand name.</p>
+        <p>Market widgets powered by TradingView (attribution retained per widget terms).</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       FLOATING WHATSAPP BUTTON
+       ========================================================= -->
+  <a
+    data-whatsapp-link
+    href="#"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+    class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 inline-flex items-center justify-center w-12 h-12 sm:w-[52px] sm:h-[52px] rounded-full bg-emeraldMain hover:bg-emeraldDark text-[#051B12] shadow-[0_8px_24px_rgba(30,185,128,0.38)] hover:scale-105 transition-all"
+  >
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.82-4.2-4.97-4.4-.15-.2-1.19-1.58-1.19-3.01s.75-2.14 1.02-2.43c.27-.29.59-.36.79-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
+    </svg>
+  </a>
+
+  <!-- =========================================================
+       IN-APP FULL-SCREEN CHART MODAL (Mobile & Desktop)
+       ========================================================= -->
+  <div id="fullscreen-chart-modal" class="modal-backdrop fixed inset-0 z-[80] bg-bgPrimary flex flex-col w-full h-full" role="dialog" aria-modal="true" aria-labelledby="fs-chart-title" aria-hidden="true">
+    <!-- Top Bar -->
+    <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 px-3.5 sm:px-6 py-2.5 sm:py-3 border-b border-borderSubtle bg-bgSecondary">
+      <div class="flex items-center gap-2.5 min-w-0 flex-1">
+        <span class="w-7 h-7 rounded-[6px] bg-bgCard border border-borderSubtle flex items-center justify-center shrink-0">
+          <i data-lucide="candlestick-chart" class="w-4 h-4 text-emeraldMain"></i>
+        </span>
+        <div class="min-w-0">
+          <h2 id="fs-chart-title" class="font-display font-bold text-[14px] sm:text-[15px] text-textMain truncate">SENSEX — Expanded Chart</h2>
+          <p class="text-[10.5px] sm:text-[11px] text-textMuted truncate">Interactive view inside <span data-config="brandName">Apex Market Advisory</span></p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="inline-flex items-center rounded-[8px] border border-borderSubtle bg-bgPrimary p-0.5 gap-0.5" role="group" aria-label="Full-screen chart interval">
+          <button type="button" class="tf-btn fs-tf-btn px-2.5 py-1 rounded-[6px] text-[12px] text-textSub hover:text-textMain" data-interval="D" aria-pressed="true">1D</button>
+          <button type="button" class="tf-btn fs-tf-btn px-2.5 py-1 rounded-[6px] text-[12px] text-textSub hover:text-textMain" data-interval="W" aria-pressed="false">1W</button>
+          <button type="button" class="tf-btn fs-tf-btn px-2.5 py-1 rounded-[6px] text-[12px] text-textSub hover:text-textMain" data-interval="M" aria-pressed="false">1M</button>
+        </div>
+        <button
+          type="button"
+          id="close-fullscreen-btn"
+          class="inline-flex items-center gap-1 px-3 py-1.5 sm:py-2 rounded-[8px] border border-borderSubtle bg-bgCard hover:border-emeraldMain/60 text-[12.5px] sm:text-[13px] font-semibold text-textMain transition-colors"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+          <span>Close</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Instrument Switcher Row -->
+    <div id="fs-symbol-selector" class="shrink-0 flex items-center gap-2 px-3.5 sm:px-6 py-2 border-b border-borderSubtle bg-bgPrimary overflow-x-auto no-scrollbar" role="group" aria-label="Switch expanded chart instrument"></div>
+
+    <!-- Full-Viewport Chart Area -->
+    <div class="flex-1 min-h-0 w-full tv-chart-stage bg-bgSecondary">
+      <div id="tv-fullscreen-chart-container" class="w-full h-full"></div>
+    </div>
+
+    <!-- Bottom Disclosure Strip -->
+    <div class="shrink-0 px-3.5 sm:px-6 py-2 border-t border-borderSubtle bg-bgPrimary flex flex-wrap items-center justify-between gap-2 text-[10.5px] sm:text-[11px] text-textMuted">
+      <span>Intervals: Daily, Weekly &amp; Monthly. Data may be delayed per exchange rules.</span>
+      <span class="hidden sm:inline">Press <kbd class="px-1.5 py-0.5 rounded bg-bgCard border border-borderSubtle text-textSub">Esc</kbd> to close</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SERVICE / LEGAL INFO MODAL
+       ========================================================= -->
+  <div id="info-modal" class="modal-backdrop fixed inset-0 z-[75] flex items-center justify-center p-4 bg-[#060C16]/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-panel w-full max-w-[540px] rounded-[16px] border border-borderSubtle bg-bgElevated shadow-[0_24px_64px_rgba(0,0,0,0.5)] overflow-hidden">
+      <div class="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 border-b border-borderSubtle">
+        <div>
+          <span id="modal-eyebrow" class="text-[11px] font-semibold uppercase tracking-[0.14em] text-emeraldMain">Overview</span>
+          <h3 id="modal-title" class="font-display font-bold text-[19px] sm:text-[20px] text-textMain mt-0.5">Details</h3>
+        </div>
+        <button type="button" id="modal-close-btn" class="w-9 h-9 rounded-[8px] border border-borderSubtle bg-bgCard flex items-center justify-center text-textSub hover:text-textMain shrink-0" aria-label="Close modal">
+          <i data-lucide="x" class="w-[18px] h-[18px]"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="px-5 sm:px-6 py-5 text-[14px] sm:text-[14.5px] leading-[1.68] text-textSub space-y-3.5 max-h-[65vh] overflow-y-auto"></div>
+      <div class="px-5 sm:px-6 py-3.5 border-t border-borderSubtle bg-bgSecondary flex items-center justify-end gap-2.5">
+        <button type="button" id="modal-secondary-close" class="px-4 py-2 rounded-[8px] border border-borderSubtle text-[13px] font-medium text-textSub hover:text-textMain">Close</button>
+        <a id="modal-cta-link" href="#consultation" class="inline-flex items-center justify-center px-4 py-2 rounded-[8px] bg-emeraldMain hover:bg-emeraldDark text-[#051B12] font-semibold text-[13px]">Discuss This Service</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION SCRIPTS (Static / Vercel-ready)
+       ========================================================= -->
+  <script>
+    /**
+     * ============================================================
+     * SINGLE SOURCE OF TRUTH — UPDATE BUSINESS DETAILS HERE ONLY
+     * ============================================================
+     * To change your WhatsApp number, edit `whatsappNumber` below:
+     * International format, digits only (no '+', spaces, or dashes).
+     * Example for India (+91 95757 48668): "919575748668"
+     */
+    const SITE_CONFIG = {
+      brandName: "Apex Market Advisory",
+      phoneDisplay: "+91 95757 48668",
+      phoneHref: "tel:+919575748668",
+      whatsappNumber: "919575748668",
+      whatsappDefaultMessage: "Hello Apex Market Advisory, I would like to learn more about your market research and advisory services.",
+      email: "advisory@apexmarket-demo.in",
+      address: "Office Address Placeholder, Business District, Mumbai, Maharashtra, India",
+      social: {
+        instagram: "https://instagram.com/",
+        youtube: "https://youtube.com/",
+        telegram: "https://t.me/"
+      },
+      compliance: {
+        notice: "Registration and compliance information to be updated after agency verification.",
+        category: "Research Analyst / Investment Adviser (If Applicable — Pending Verification)",
+        regNumber: "Pending Agency Verification",
+        grievance: "Placeholder — Grievance officer email & phone to be added upon verification"
+      }
+    };
+
+    /**
+     * 5 Verified BSE-compatible Indian market instruments
+     * (Free TradingView external widgets block direct NSE:* symbols due to exchange licensing)
+     */
+    const INSTRUMENTS = [
+      { symbol: "BSE:SENSEX",   label: "SENSEX",    exchange: "BSE", desc: "Benchmark Index" },
+      { symbol: "BSE:BANKEX",   label: "BANKEX",    exchange: "BSE", desc: "Banking Index" },
+      { symbol: "BSE:RELIANCE", label: "RELIANCE",  exchange: "BSE", desc: "Energy & Retail" },
+      { symbol: "BSE:TCS",      label: "TCS",       exchange: "BSE", desc: "IT Services" },
+      { symbol: "BSE:HDFCBANK", label: "HDFC BANK", exchange: "BSE", desc: "Private Banking" }
+    ];
+
+    const ALLOWED_INTERVALS = ["D", "W", "M"];
+
+    const appState = {
+      symbol: INSTRUMENTS[0].symbol,
+      interval: "D",
+      fullscreenOpen: false
+    };
+
+    const SERVICE_DETAILS = {
+      equity: {
+        eyebrow: "Service 01 · Fundamental Research",
+        title: "Equity Research & Long-Term Investing",
+        body: `<p>Focused on investors building disciplined, multi-year equity allocations across Indian listed businesses.</p><ul class="space-y-2 text-textMain/90"><li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emeraldMain mt-2 shrink-0"></span><span>Business model, earnings quality, and balance-sheet evaluation.</span></li><li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emeraldMain mt-2 shrink-0"></span><span>Sector context and valuation discipline across cycles.</span></li><li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emeraldMain mt-2 shrink-0"></span><span>Periodic thesis tracking based on quarterly results.</span></li></ul><p class="text-[12px] text-textMuted pt-2 border-t border-borderSubtle">Equity investments carry market risk; no returns are guaranteed.</p>`
+      },
+      swing: {
+        eyebrow: "Service 02 · Technical Research",
+        title: "Swing Trading & Momentum Insights",
+        body: `<p>Structured short-to-medium-term technical perspectives designed for disciplined swing participation.</p><ul class="space-y-2 text-textMain/90"><li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emeraldMain mt-2 shrink-0"></span><span>Multi-timeframe structure, volume, and relative strength screening.</span></li><li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emeraldMain mt-2 shrink-0"></span><span>Defined invalidation zones and risk-reward framing.</span></li></ul><p class="text-[12px] text-textMuted pt-2 border-t border-borderSubtle">Technical setups represent probabilities, not certainties.</p>`
+      },
+      fno: {
+        eyebrow: "Service 03 · High-Risk Derivatives",
+        title: "F&O Risk-Managed Strategies",
+        body: `<p>Futures and Options carry significant leverage risk. Our derivatives research emphasizes defined-risk structures and strict sizing.</p><ul class="space-y-2 text-textMain/90"><li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-marketNeg mt-2 shrink-0"></span><span>Volatility and market-regime context.</span></li><li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-marketNeg mt-2 shrink-0"></span><span>Hedged, spread-based, capital-aware approaches.</span></li></ul><p class="text-[12px] text-marketNeg pt-2 border-t border-borderSubtle">Risk Warning: Derivatives trading involves substantial risk of capital loss.</p>`
+      },
+      portfolio: {
+        eyebrow: "Service 04 · Portfolio Diagnostics",
+        title: "Portfolio Review & Restructuring",
+        body: `<p>An objective review of existing equity holdings to surface concentration risk, overlap, and alignment gaps.</p><ul class="space-y-2 text-textMain/90"><li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-goldAccent mt-2 shrink-0"></span><span>Sector, market-cap, and stock concentration audit.</span></li><li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-goldAccent mt-2 shrink-0"></span><span>Restructuring roadmap aligned to stated horizon.</span></li></ul><p class="text-[12px] text-textMuted pt-2 border-t border-borderSubtle">No brokerage execution or custody services are provided.</p>`
+      }
+    };
+
+    const LEGAL_CONTENT = {
+      privacy: {
+        eyebrow: "Legal Placeholder",
+        title: "Privacy Policy",
+        body: `<p>Placeholder Privacy Policy for <strong>${SITE_CONFIG.brandName}</strong>. Enquiry details submitted through the form are formatted client-side into a WhatsApp click-to-chat message only after user consent and are not stored in browser local storage or on a backend database.</p>`
+      },
+      terms: {
+        eyebrow: "Legal Placeholder",
+        title: "Terms & Conditions",
+        body: `<p>Placeholder Terms &amp; Conditions for <strong>${SITE_CONFIG.brandName}</strong>. Before commercial launch, define scope of advisory services, fee terms, refunds, and Indian legal jurisdiction.</p>`
+      },
+      disclaimer: {
+        eyebrow: "Market Risk & Compliance",
+        title: "Risk Disclaimer",
+        body: `<p>Investments in securities market are subject to market risks. Read all related documents carefully before investing.</p><p>Market charts and ticker feeds embedded here are powered by TradingView for informational purposes only and may be delayed. Mandatory TradingView attribution is preserved per widget terms.</p>`
+      }
+    };
+
+    function buildWhatsAppUrl(message) {
+      return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    }
+
+    function getInstrument(symbol) {
+      return INSTRUMENTS.find(item => item.symbol === symbol) || INSTRUMENTS[0];
+    }
+
+    /**
+     * Hydrate brand, contact links & WhatsApp links from SITE_CONFIG
+     */
+    function hydrateConfig() {
+      const defaultWaUrl = buildWhatsAppUrl(SITE_CONFIG.whatsappDefaultMessage);
+      const bindings = {
+        brandName: SITE_CONFIG.brandName,
+        phoneDisplay: SITE_CONFIG.phoneDisplay,
+        email: SITE_CONFIG.email,
+        address: SITE_CONFIG.address,
+        complianceNotice: SITE_CONFIG.compliance.notice,
+        complianceCategory: SITE_CONFIG.compliance.category,
+        complianceRegNumber: SITE_CONFIG.compliance.regNumber,
+        complianceGrievance: SITE_CONFIG.compliance.grievance
+      };
+
+      document.querySelectorAll('[data-config]').forEach(el => {
+        const key = el.getAttribute('data-config');
+        if (bindings[key]) el.textContent = bindings[key];
+      });
+      document.querySelectorAll('[data-whatsapp-link]').forEach(el => el.setAttribute('href', defaultWaUrl));
+      document.querySelectorAll('[data-phone-link]').forEach(el => el.setAttribute('href', SITE_CONFIG.phoneHref));
+      document.querySelectorAll('[data-email-link]').forEach(el => el.setAttribute('href', `mailto:${SITE_CONFIG.email}`));
+      document.querySelectorAll('[data-social]').forEach(el => {
+        const k = el.getAttribute('data-social');
+        if (SITE_CONFIG.social[k]) el.setAttribute('href', SITE_CONFIG.social[k]);
+      });
+
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    }
+
+    /**
+     * Render official TradingView Ticker Tape (strictly full-width, no overflow)
+     */
+    function renderTickerTape() {
+      const slot = document.getElementById('tv-ticker-slot');
+      if (!slot) return;
+      slot.innerHTML = '';
+
+      const widgetDiv = document.createElement('div');
+      widgetDiv.className = 'tradingview-widget-container__widget';
+      slot.appendChild(widgetDiv);
+
+      const selfUrl = window.location.protocol.startsWith('http')
+        ? `${window.location.origin}${window.location.pathname}#live-market`
+        : '';
+
+      const config = {
+        symbols: INSTRUMENTS.map(i => ({ proName: i.symbol, title: i.label })),
+        showSymbolLogo: true,
+        isTransparent: true,
+        displayMode: "regular",
+        colorTheme: "dark",
+        locale: "en"
+      };
+      if (selfUrl) config.largeChartUrl = selfUrl;
+
+      const script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
+      script.async = true;
+      script.innerHTML = JSON.stringify(config);
+      slot.appendChild(script);
+    }
+
+    /**
+     * Mount TradingView Advanced Chart filling 100% of container width & height
+     */
+    function mountAdvancedChart(containerId, symbol, interval, compact = false, fallbackId = null) {
+      const host = document.getElementById(containerId);
+      const fallback = fallbackId ? document.getElementById(fallbackId) : null;
+      if (!host) return;
+
+      const safeInterval = ALLOWED_INTERVALS.includes(interval) ? interval : "D";
+
+      if (fallback) {
+        fallback.classList.add('hidden');
+        fallback.classList.remove('flex');
+      }
+      host.innerHTML = '';
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'tradingview-widget-container';
+      wrapper.style.width = '100%';
+      wrapper.style.height = '100%';
+
+      const widgetDiv = document.createElement('div');
+      widgetDiv.className = 'tradingview-widget-container__widget';
+      widgetDiv.style.width = '100%';
+      widgetDiv.style.height = '100%';
+      wrapper.appendChild(widgetDiv);
+
+      const script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+      script.async = true;
+      script.innerHTML = JSON.stringify({
+        autosize: true,
+        width: "100%",
+        height: "100%",
+        symbol: symbol,
+        interval: safeInterval,
+        timezone: "Asia/Kolkata",
+        theme: "dark",
+        style: "1",
+        locale: "en",
+        backgroundColor: "rgba(20, 33, 54, 1)",
+        gridColor: "rgba(43, 63, 94, 0.38)",
+        hide_top_toolbar: compact,
+        hide_side_toolbar: true,
+        allow_symbol_change: false,
+        save_image: false,
+        calendar: false,
+        support_host: "https://www.tradingview.com"
+      });
+
+      script.onerror = () => {
+        if (fallback) {
+          fallback.classList.remove('hidden');
+          fallback.classList.add('flex');
+        }
+      };
+
+      wrapper.appendChild(script);
+      host.appendChild(wrapper);
+    }
+
+    /**
+     * Build dynamic symbol switchers for Hero rail, Main chart, and Full-screen modal
+     */
+    function buildSymbolSelectors() {
+      const heroList = document.getElementById('hero-symbol-list');
+      const mainSel = document.getElementById('main-symbol-selector');
+      const fsSel = document.getElementById('fs-symbol-selector');
+
+      if (heroList) {
+        heroList.innerHTML = INSTRUMENTS.map(item => `
+          <button type="button" class="hero-sym-btn w-full min-w-0 text-left px-2.5 sm:px-3 py-2 rounded-[8px] border border-borderSubtle/80 bg-bgSecondary/75 hover:border-emeraldMain/50 flex items-center justify-between gap-2" data-symbol="${item.symbol}" aria-pressed="${item.symbol === appState.symbol}">
+            <span class="min-w-0">
+              <span class="block text-[12px] sm:text-[12.5px] font-semibold text-textMain leading-tight truncate">${item.label}</span>
+              <span class="hidden md:block text-[10.5px] text-textMuted mt-0.5 truncate">${item.desc}</span>
+            </span>
+            <span class="text-[9.5px] sm:text-[10px] font-mono text-textSub px-1.5 py-0.5 rounded bg-bgPrimary/80 border border-borderSubtle shrink-0">${item.exchange}</span>
+          </button>
+        `).join('');
+      }
+
+      const makePill = item => `
+        <button type="button" class="symbol-btn shrink-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 rounded-[8px] border border-borderSubtle bg-bgCard text-[12.5px] sm:text-[13px] font-medium text-textSub hover:text-textMain whitespace-nowrap" data-symbol="${item.symbol}" aria-pressed="${item.symbol === appState.symbol}">
+          <span class="sym-dot w-1.5 h-1.5 rounded-full bg-textMuted shrink-0"></span>
+          <span>${item.label}</span>
+          <span class="text-[10px] font-mono text-textMuted">${item.exchange}</span>
+        </button>
+      `;
+
+      if (mainSel) mainSel.innerHTML = INSTRUMENTS.map(makePill).join('');
+      if (fsSel) fsSel.innerHTML = INSTRUMENTS.map(makePill).join('');
+
+      document.querySelectorAll('[data-symbol]').forEach(btn => {
+        btn.addEventListener('click', () => selectInstrument(btn.getAttribute('data-symbol')));
+      });
+    }
+
+    function syncChartUI() {
+      const info = getInstrument(appState.symbol);
+      const tfLabel = `1${appState.interval}`;
+
+      document.getElementById('hero-active-label').textContent = info.label;
+      document.getElementById('main-chart-title').textContent = info.label;
+      document.getElementById('main-chart-symbol').textContent = info.symbol;
+      document.getElementById('main-chart-tf').textContent = tfLabel;
+      document.getElementById('fs-chart-title').textContent = `${info.label} (${info.symbol}) — Expanded`;
+
+      document.querySelectorAll('[data-symbol]').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.getAttribute('data-symbol') === appState.symbol));
+      });
+      document.querySelectorAll('.tf-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.getAttribute('data-interval') === appState.interval));
+      });
+    }
+
+    function selectInstrument(symbol) {
+      appState.symbol = symbol;
+      syncChartUI();
+      mountAdvancedChart('tv-hero-chart-container', appState.symbol, appState.interval, true, 'tv-hero-chart-fallback');
+      mountAdvancedChart('tv-main-chart-container', appState.symbol, appState.interval, false, 'tv-main-chart-fallback');
+      if (appState.fullscreenOpen) {
+        mountAdvancedChart('tv-fullscreen-chart-container', appState.symbol, appState.interval, false);
+      }
+    }
+
+    function selectTimeframe(interval) {
+      if (!ALLOWED_INTERVALS.includes(interval)) return;
+      appState.interval = interval;
+      syncChartUI();
+      mountAdvancedChart('tv-hero-chart-container', appState.symbol, appState.interval, true, 'tv-hero-chart-fallback');
+      mountAdvancedChart('tv-main-chart-container', appState.symbol, appState.interval, false, 'tv-main-chart-fallback');
+      if (appState.fullscreenOpen) {
+        mountAdvancedChart('tv-fullscreen-chart-container', appState.symbol, appState.interval, false);
+      }
+    }
+
+    function setupChartControls() {
+      const params = new URLSearchParams(window.location.search);
+      const tvSym = params.get('tvwidgetsymbol');
+      if (tvSym && INSTRUMENTS.some(i => i.symbol === tvSym)) {
+        appState.symbol = tvSym;
+      }
+
+      buildSymbolSelectors();
+      syncChartUI();
+
+      mountAdvancedChart('tv-hero-chart-container', appState.symbol, appState.interval, true, 'tv-hero-chart-fallback');
+      mountAdvancedChart('tv-main-chart-container', appState.symbol, appState.interval, false, 'tv-main-chart-fallback');
+
+      document.querySelectorAll('.tf-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectTimeframe(btn.getAttribute('data-interval')));
+      });
+
+      document.getElementById('retry-chart-btn')?.addEventListener('click', () => {
+        mountAdvancedChart('tv-main-chart-container', appState.symbol, appState.interval, false, 'tv-main-chart-fallback');
+      });
+
+      // Full-Screen modal inside our own website
+      const fsModal = document.getElementById('fullscreen-chart-modal');
+      const openFs = () => {
+        appState.fullscreenOpen = true;
+        fsModal.classList.add('open');
+        fsModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        mountAdvancedChart('tv-fullscreen-chart-container', appState.symbol, appState.interval, false);
+        document.getElementById('close-fullscreen-btn')?.focus();
+      };
+      const closeFs = () => {
+        appState.fullscreenOpen = false;
+        fsModal.classList.remove('open');
+        fsModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        document.getElementById('tv-fullscreen-chart-container').innerHTML = '';
+      };
+
+      document.querySelectorAll('.open-fullscreen-btn').forEach(btn => btn.addEventListener('click', openFs));
+      document.getElementById('close-fullscreen-btn')?.addEventListener('click', closeFs);
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && appState.fullscreenOpen) closeFs();
+      });
+
+      // Fallback health check
+      setTimeout(() => {
+        const tickerSlot = document.getElementById('tv-ticker-slot');
+        const tickerFallback = document.getElementById('tv-ticker-fallback');
+        if (tickerSlot && !tickerSlot.querySelector('iframe')) {
+          tickerSlot.classList.add('hidden');
+          tickerFallback?.classList.remove('hidden');
+          tickerFallback?.classList.add('flex');
+        }
+        const heroHost = document.getElementById('tv-hero-chart-container');
+        if (heroHost && !heroHost.querySelector('iframe')) {
+          const fb = document.getElementById('tv-hero-chart-fallback');
+          fb?.classList.remove('hidden');
+          fb?.classList.add('flex');
+        }
+        const mainHost = document.getElementById('tv-main-chart-container');
+        if (mainHost && !mainHost.querySelector('iframe')) {
+          const fb = document.getElementById('tv-main-chart-fallback');
+          fb?.classList.remove('hidden');
+          fb?.classList.add('flex');
+        }
+      }, 9500);
+    }
+
+    /**
+     * Navigation, scroll spy & mobile menu
+     */
+    function setupNavigation() {
+      const header = document.getElementById('site-header');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = ['live-market', 'services', 'approach', 'reviews', 'compliance']
+        .map(id => document.getElementById(id))
+        .filter(Boolean);
+
+      const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 20);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      if ('IntersectionObserver' in window) {
+        const spy = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${id}`));
+            }
+          });
+        }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+        sections.forEach(s => spy.observe(s));
+      }
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      const toggleMenu = (forceClose = false) => {
+        const open = forceClose ? false : !mobileMenu.classList.contains('open');
+        mobileMenu.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        iconOpen.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+      };
+      menuBtn?.addEventListener('click', () => toggleMenu());
+      document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', () => toggleMenu(true)));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && mobileMenu?.classList.contains('open')) toggleMenu(true); });
+    }
+
+    /**
+     * Scroll reveals & subtle counters
+     */
+    function setupAnimations() {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reveals = document.querySelectorAll('.reveal');
+      if (reduced || !('IntersectionObserver' in window)) {
+        reveals.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      const ro = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); ro.unobserve(e.target); } });
+      }, { threshold: 0.1 });
+      reveals.forEach(el => ro.observe(el));
+
+      const co = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (!e.isIntersecting) return;
+          const el = e.target;
+          const target = Number(el.getAttribute('data-target') || 0);
+          const suffix = el.getAttribute('data-suffix') || '';
+          const comma = el.getAttribute('data-format') === 'comma';
+          const start = performance.now();
+          const tick = now => {
+            const p = Math.min((now - start) / 850, 1);
+            const v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+            el.textContent = (comma ? v.toLocaleString('en-IN') : v) + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+          co.unobserve(el);
+        });
+      }, { threshold: 0.4 });
+      document.querySelectorAll('.counter').forEach(c => co.observe(c));
+    }
+
+    /**
+     * Service & Legal modal controller
+     */
+    function setupModals() {
+      const modal = document.getElementById('info-modal');
+      const eyebrow = document.getElementById('modal-eyebrow');
+      const title = document.getElementById('modal-title');
+      const body = document.getElementById('modal-body');
+      const cta = document.getElementById('modal-cta-link');
+      const closeBtn = document.getElementById('modal-close-btn');
+      const secClose = document.getElementById('modal-secondary-close');
+
+      const open = ({ e, t, b, showCta }) => {
+        eyebrow.textContent = e;
+        title.textContent = t;
+        body.innerHTML = b;
+        cta.classList.toggle('hidden', !showCta);
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+      };
+      const close = () => {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      };
+
+      document.querySelectorAll('.service-learn-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const d = SERVICE_DETAILS[btn.getAttribute('data-service')];
+          if (d) open({ e: d.eyebrow, t: d.title, b: d.body, showCta: true });
+        });
+      });
+      document.querySelectorAll('.legal-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const d = LEGAL_CONTENT[btn.getAttribute('data-legal')];
+          if (d) open({ e: d.eyebrow, t: d.title, b: d.body, showCta: false });
+        });
+      });
+      [closeBtn, secClose, cta].forEach(el => el?.addEventListener('click', close));
+      modal?.addEventListener('click', e => { if (e.target === modal) close(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal?.classList.contains('open')) close(); });
+    }
+
+    /**
+     * Frontend-Only WhatsApp Enquiry System (No backend, no localStorage)
+     * Opens official https://wa.me/<number>?text=<encoded> with user consent.
+     */
+    function setupWhatsAppEnquiryForm() {
+      const form = document.getElementById('consultation-form');
+      const fullName = document.getElementById('fullName');
+      const mobileNumber = document.getElementById('mobileNumber');
+      const experience = document.getElementById('experience');
+      const serviceInterest = document.getElementById('serviceInterest');
+      const queryMessage = document.getElementById('queryMessage');
+      const contactConsent = document.getElementById('contactConsent');
+
+      const errBanner = document.getElementById('form-error-banner');
+      const errText = document.getElementById('form-error-text');
+      const submitBtn = document.getElementById('submit-btn');
+      const spinner = document.getElementById('submit-spinner');
+      const waIcon = document.getElementById('submit-wa-icon');
+      const submitLabel = document.getElementById('submit-label');
+
+      const resultBox = document.getElementById('form-result');
+      const resultSummary = document.getElementById('form-result-summary');
+      const fallbackLink = document.getElementById('wa-fallback-link');
+      const resetBtn = document.getElementById('reset-form-btn');
+
+      const setErr = (el, msg) => {
+        const p = document.getElementById(`${el.id}-error`);
+        if (el.type !== 'checkbox') {
+          el.classList.toggle('border-marketNeg', Boolean(msg));
+        }
+        if (msg) {
+          el.setAttribute('aria-invalid', 'true');
+          if (p) { p.textContent = msg; p.classList.remove('hidden'); }
+        } else {
+          el.removeAttribute('aria-invalid');
+          if (p) { p.textContent = ''; p.classList.add('hidden'); }
+        }
+      };
+
+      const clearErrs = () => {
+        errBanner.classList.add('hidden');
+        errBanner.classList.remove('flex');
+        [fullName, mobileNumber, experience, serviceInterest, contactConsent].forEach(el => setErr(el, ''));
+      };
+
+      [fullName, mobileNumber, experience, serviceInterest, contactConsent].forEach(el => {
+        el.addEventListener('input', () => setErr(el, ''));
+        el.addEventListener('change', () => setErr(el, ''));
+      });
+
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        clearErrs();
+
+        let ok = true;
+        const nameVal = fullName.value.trim();
+        const rawDigits = mobileNumber.value.replace(/\D/g, '');
+        const normMobile = rawDigits.length === 12 && rawDigits.startsWith('91') ? rawDigits.slice(2) : rawDigits;
+        const expVal = experience.value;
+        const srvVal = serviceInterest.value;
+        const msgVal = queryMessage.value.trim();
+        const consented = contactConsent.checked;
+
+        if (nameVal.length < 2) {
+          setErr(fullName, 'Please enter your full name.');
+          ok = false;
+        }
+        if (!/^[6-9]\d{9}$/.test(normMobile)) {
+          setErr(mobileNumber, 'Please enter a valid 10-digit Indian mobile number (6–9).');
+          ok = false;
+        }
+        if (!expVal) {
+          setErr(experience, 'Please select your trading experience.');
+          ok = false;
+        }
+        if (!srvVal) {
+          setErr(serviceInterest, 'Please select your interested service.');
+          ok = false;
+        }
+        if (!consented) {
+          setErr(contactConsent, 'Please confirm consent before opening WhatsApp.');
+          ok = false;
+        }
+
+        if (!ok) {
+          errText.textContent = 'Please complete all required fields and confirm consent.';
+          errBanner.classList.remove('hidden');
+          errBanner.classList.add('flex');
+          return;
+        }
+
+        // Loading state while preparing official click-to-chat URL
+        submitBtn.disabled = true;
+        spinner.classList.remove('hidden');
+        waIcon.classList.add('hidden');
+        submitLabel.textContent = 'Preparing WhatsApp Message...';
+
+        const lines = [
+          `Hello ${SITE_CONFIG.brandName},`,
+          ``,
+          `I would like to request a consultation callback:`,
+          `• Name: ${nameVal}`,
+          `• Mobile: +91 ${normMobile}`,
+          `• Experience: ${expVal}`,
+          `• Service: ${srvVal}`
+        ];
+        if (msgVal) {
+          lines.push(`• Query: ${msgVal}`);
+        }
+        lines.push(`• Consent: Confirmed`);
+
+        const waUrl = buildWhatsAppUrl(lines.join('\n'));
+
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          spinner.classList.add('hidden');
+          waIcon.classList.remove('hidden');
+          submitLabel.textContent = 'Send Enquiry on WhatsApp';
+
+          fallbackLink.setAttribute('href', waUrl);
+          resultSummary.textContent = `Prepared your enquiry for ${srvVal} (${expVal}) to open with +${SITE_CONFIG.whatsappNumber}.`;
+
+          form.classList.add('hidden');
+          resultBox.classList.remove('hidden');
+
+          // Attempt opening WhatsApp click-to-chat; visible fallback button stays available if blocked
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+          if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+        }, 350);
+      });
+
+      resetBtn?.addEventListener('click', () => {
+        clearErrs();
+        resultBox.classList.add('hidden');
+        form.classList.remove('hidden');
+        fullName.focus();
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      hydrateConfig();
+      renderTickerTape();
+      setupChartControls();
+      setupNavigation();
+      setupAnimations();
+      setupModals();
+      setupWhatsAppEnquiryForm();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+    });
+
+    window.addEventListener('load', () => {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
